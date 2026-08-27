@@ -14,24 +14,67 @@ String
 undefined
 null
 -->
-
+<h1>I am learning JS</h1>
 </body>
 <script>
     let a = 34;
     let b = 'This is string'
     let c = `this is also string ${a}`
-    console.log(a)
-    console.log(b)
-    console.log(c)
+    // console.log(c)
+    // console.log(b)
+    // console.log(a)
 
     function hello(){
-        console.log("Hey Hello")
+       // console.log("Hey Hello")
     }
 
 let obj = {
         r: 34,
-    m: 64
+    m: 64,
+    func: function myFunc(number){
+     //   console.log("this is my number "+number)
+    }
 }
+
+document.addEventListener("click", function click(){
+    console.log("clicked")
+    // alert("Hello clicked")
+    let conf =  confirm("Are you sure?")
+   // console.log(conf)
+})
+
+    let arr = [34,21,23]
+    console.log(this)
+
+    "use strict";
+    // function myFun(number) {
+    //     console.log("this is number" + this)
+    // }myFun();
+
+    // let myyFun = (number)=> {
+    //     console.log("this is number" +this)
+    // }
+    // myyFun();
+
+    let mObj = {
+
+        a: this,
+         myfunc : (number) => {
+            console.log("this number is " + this);
+        }
+    }
+        mObj.myfunc();
+    console.log(mObj.a)
+
+    //callback functions
+
+    setTimeout(() =>{
+        console.log("yay")
+    }, 3000); // will fire the function call after the 3s
+    console.log("I am the script")
+
+
+
 
 </script>
 </html>
