@@ -1,0 +1,49 @@
+ import './App.css';
+import Navbar from "./components/Navbar";
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import TextForm from "./components/TextForm";
+ import {useState} from "react";
+ import Alert from "./components/Alert";
+//  import About from "./components/About";
+
+function App() {
+    const [mode, setMode] = useState('light') //whether dark mode is on or not
+    const [alert, setAlert ]  = useState(null)
+
+    const showAlert  = (messgae, type) => {
+        setAlert({
+            msg: messgae,
+            type:type
+        })
+        setTimeout(() =>{
+            setAlert(null)
+        },1500)
+    }
+    const togglemode = () =>{
+        if (mode === 'light'){
+             setMode('dark')
+            document.body.style.backgroundColor = '#042743'
+            showAlert("Dark mode has been enabled", "success")
+        }else{
+           setMode('light')
+            document.body.style.backgroundColor = 'white'
+            showAlert("Light mode has been enabled", "success")
+        }
+
+    }
+  return (
+      <>
+        <Navbar title="MYApp" about="About MYApp" mode ={mode} toggleMode ={togglemode}/>
+          {/*<Navbar/>*/}
+          <Alert alert={alert}/>
+          <div className="container my-3">
+          <TextForm heading="Enter the text to analyze below" mode={mode} showAlert={showAlert}/>
+              {/* <About/> */}
+            </div>
+          </>
+
+  );
+}
+
+ export default App;
