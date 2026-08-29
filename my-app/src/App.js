@@ -20,15 +20,31 @@ function App() {
             setAlert(null)
         },1500)
     }
-    const togglemode = () =>{
+
+    const removeBodyClassess=() => {
+        document.body.classList.remove('bg-primary')
+        document.body.classList.remove('bg-success')
+        document.body.classList.remove('bg-danger')
+        document.body.classList.remove('bg-info')
+        document.body.classList.remove('bg-warning')
+        document.body.classList.remove('bg-secondary')
+    }
+
+
+    const togglemode = (cls) =>{
+        removeBodyClassess()
+        console.log(cls)
+       document.body.classList.add('bg-'+cls)
         if (mode === 'light'){
              setMode('dark')
             document.body.style.backgroundColor = '#042743'
             showAlert("Dark mode has been enabled", "success")
+            document.title = 'TextUtils - Dark Mode';
         }else{
            setMode('light')
             document.body.style.backgroundColor = 'white'
             showAlert("Light mode has been enabled", "success")
+            document.title = 'TextUtils - Light Mode';
         }
 
     }
