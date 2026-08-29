@@ -5,7 +5,14 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import TextForm from "./components/TextForm";
  import {useState} from "react";
  import Alert from "./components/Alert";
-//  import About from "./components/About";
+ import About from "./components/About";
+
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Link
+} from "react-router-dom";
 
 function App() {
     const [mode, setMode] = useState('light') //whether dark mode is on or not
@@ -50,15 +57,37 @@ function App() {
     }
   return (
       <>
-        <Navbar title="MYApp" about="About MYApp" mode ={mode} toggleMode ={togglemode}/>
+        <Router>
+        <Navbar title="TextUtils" 
+        about="About textUtils"
+         mode ={mode}
+          toggleMode ={togglemode}/>
+
           {/*<Navbar/>*/}
           <Alert alert={alert}/>
-          <div className="container my-3">
-          <TextForm heading="Enter the text to analyze below" mode={mode} showAlert={showAlert}/>
-              {/* <About/> */}
-            </div>
-          </>
 
+          <div className="container my-3">
+
+        <Routes>
+      <Route
+      exact path="/about"
+        element={<About />}
+      />
+
+      <Route
+        exact path="/"
+        element={
+          <TextForm
+            heading="Enter the text to analyze below"
+            mode={mode}
+            showAlert={showAlert}
+          />
+        }
+      />
+        </Routes>
+            </div>
+              </Router>
+          </>
   );
 }
 
