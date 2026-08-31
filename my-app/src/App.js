@@ -11,7 +11,7 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
-  Link
+
 } from "react-router-dom";
 
 function App() {
@@ -46,19 +46,19 @@ function App() {
              setMode('dark')
             document.body.style.backgroundColor = '#042743'
             showAlert("Dark mode has been enabled", "success")
-            document.title = 'TextUtils - Dark Mode';
+            // document.title = 'TextUtils - Dark Mode';
         }else{
            setMode('light')
             document.body.style.backgroundColor = 'white'
             showAlert("Light mode has been enabled", "success")
-            document.title = 'TextUtils - Light Mode';
+            // document.title = 'TextUtils - Light Mode';
         }
 
     }
   return (
       <>
         <Router>
-        <Navbar title="TextUtils" 
+        <Navbar title="TextUtils"
         about="About textUtils"
          mode ={mode}
           toggleMode ={togglemode}/>
@@ -71,14 +71,14 @@ function App() {
         <Routes>
       <Route
       exact path="/about"
-        element={<About />}
+        element={<About mode={mode} />}
       />
 
       <Route
         exact path="/"
         element={
           <TextForm
-            heading="Enter the text to analyze below"
+            heading="Try TextUtils"
             mode={mode}
             showAlert={showAlert}
           />
